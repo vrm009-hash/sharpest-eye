@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -57,7 +58,7 @@ select{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line)
 .row i{position:absolute;left:0;top:0;bottom:0;background:var(--soft);z-index:0}
 .row span{position:relative;z-index:1}
 .rk{width:1.6em;color:var(--mut);font-weight:600}.nmx{flex:1}.sc{font-weight:700}
-#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 #toast.show{opacity:1}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 .fe{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.93rem}
@@ -74,14 +75,37 @@ select{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line)
 </head>
 <body>
 <script>
-console.log('Sharpest Eye build v3');
-function showErr(m){var b=document.getElementById('err');if(!b){b=document.createElement('div');b.id='err';b.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#b42318;color:#fff;padding:10px 14px;font:13px system-ui;z-index:99';(document.body||document.documentElement).appendChild(b)}b.textContent='Error: '+m+' (build v3). Reload the page.'}
+console.log('Sharpest Eye build v4');
+function showErr(m){
+  var b=document.getElementById('err');
+  if(!b){
+    b=document.createElement('div');
+    b.id='err';
+    b.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#b42318;color:#fff;padding:10px 14px;font:13px system-ui;z-index:99';
+    (document.body||document.documentElement).appendChild(b);
+  }
+  b.textContent='Error: '+m+' (build v4). Reload the page.';
+}
 addEventListener('error',function(e){if(e.message)showErr(e.message+' line '+e.lineno)});
 addEventListener('unhandledrejection',function(e){showErr(String(e.reason))});
 </script>
+
 <canvas id="cf"></canvas>
 <div class="wrap">
-<header><button class="logo" id="logo" aria-label="Sharpest Eye, home"><svg class="lg" viewBox="0 0 33 33" width="32" height="32" aria-hidden="true"><g fill="currentColor"><rect width="9" height="9" rx="2.5"/><rect x="12" width="9" height="9" rx="2.5"/><rect x="24" width="9" height="9" rx="2.5"/><rect y="12" width="9" height="9" rx="2.5"/><rect x="24" y="12" width="9" height="9" rx="2.5"/><rect y="24" width="9" height="9" rx="2.5"/><rect x="12" y="24" width="9" height="9" rx="2.5"/><rect x="24" y="24" width="9" height="9" rx="2.5"/></g><rect class="o" x="12" y="12" width="9" height="9" rx="2.5"/></svg><span>Sharpest Eye</span></button><button class="link" id="rank">World ranking</button></header>
+<header>
+  <button class="logo" id="logo" aria-label="Sharpest Eye, home">
+    <svg class="lg" viewBox="0 0 33 33" width="32" height="32" aria-hidden="true">
+      <g fill="currentColor">
+        <rect width="9" height="9" rx="2.5"/><rect x="12" width="9" height="9" rx="2.5"/><rect x="24" width="9" height="9" rx="2.5"/>
+        <rect y="12" width="9" height="9" rx="2.5"/><rect x="24" y="12" width="9" height="9" rx="2.5"/>
+        <rect y="24" width="9" height="9" rx="2.5"/><rect x="12" y="24" width="9" height="9" rx="2.5"/><rect x="24" y="24" width="9" height="9" rx="2.5"/>
+      </g>
+      <rect class="o" x="12" y="12" width="9" height="9" rx="2.5"/>
+    </svg>
+    <span>Sharpest Eye</span>
+  </button>
+  <button class="link" id="rank">World ranking</button>
+</header>
 
 <section class="screen on" id="home">
   <div id="chb"></div>
@@ -90,9 +114,15 @@ addEventListener('unhandledrejection',function(e){showErr(String(e.reason))});
   <div class="grid" id="hg" aria-label="Find the odd tile to start"></div>
   <p class="hint">Find the odd tile to start, or</p>
   <button class="btn" id="play">Play now</button>
-  <div class="card"><label for="cty">You are playing for</label><select id="cty"></select>
-    <p class="tag" style="text-align:left;margin-top:12px">Your player name: <b id="pn"></b> <button class="link" id="shuf">Shuffle</button></p></div>
-  <div class="card live" hidden><div class="top"><b>Live feed</b><span class="lv"></span></div><div class="feed"></div></div>
+  <div class="card">
+    <label for="cty">You are playing for</label>
+    <select id="cty"></select>
+    <p class="tag" style="text-align:left;margin-top:12px">Your player name: <b id="pn"></b> <button class="link" id="shuf">Shuffle</button></p>
+  </div>
+  <div class="card live" hidden>
+    <div class="top"><b>Live feed</b><span class="lv"></span></div>
+    <div class="feed"></div>
+  </div>
 </section>
 
 <section class="screen" id="game">
@@ -109,8 +139,13 @@ addEventListener('unhandledrejection',function(e){showErr(String(e.reason))});
   <p class="vs" id="vs"></p>
   <p class="vs" id="meta"></p>
   <p class="tag" id="rtag"></p>
-  <div class="rx" id="rx" aria-label="Send a reaction to the live feed"><button data-e="🔥">🔥</button><button data-e="👏">👏</button><button data-e="😂">😂</button><button data-e="😮">😮</button><button data-e="💪">💪</button></div>
-  <div class="card live" hidden><div class="top"><b>Live feed</b><span class="lv"></span></div><div class="feed"></div></div>
+  <div class="rx" id="rx" aria-label="Send a reaction to the live feed">
+    <button data-e="🔥">🔥</button><button data-e="👏">👏</button><button data-e="😂">😂</button><button data-e="😮">😮</button><button data-e="💪">💪</button>
+  </div>
+  <div class="card live" hidden>
+    <div class="top"><b>Live feed</b><span class="lv"></span></div>
+    <div class="feed"></div>
+  </div>
   <button class="btn" id="share">Challenge a friend</button>
   <button class="btn alt" id="again">Play again</button>
   <button class="btn alt" id="rank2">See world ranking</button>
@@ -123,16 +158,32 @@ addEventListener('unhandledrejection',function(e){showErr(String(e.reason))});
   <button class="btn" id="play2">Play for your country</button>
 </section>
 </div>
-<p class="tag">Build v3</p>
+
+<p class="tag">Build v4</p>
 <div id="toast" role="status"></div>
 
 <script>
+'use strict';
+
 const $=s=>document.querySelector(s);
 const CODES='AR AU AT BD BE BR CA CL CN CO CZ DK EG FI FR DE GH GR HK HU IN ID IE IL IT JP KE MY MX NL NZ NG NO PK PE PH PL PT RO RU SA SG ZA KR ES LK SE CH TW TH TR UA AE GB US VN'.split(' ');
-let dn;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
-const nm=c=>{try{return dn.of(c)||c}catch(e){return c}};
-const fl=c=>c.replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt(0)));
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let dn;
+try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+
+const nm=c=>{
+  try{return dn.of(c)||c}catch(e){return c}
+};
+const fl=c=>{
+  if(!c||!/^[A-Z]{2}$/.test(c))return '🌍';
+  return c.replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt(0)));
+};
+
+const store={
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
 let me=store.get('se_c')||((navigator.language||'').split('-')[1]||'US').toUpperCase();
 if(!/^[A-Z]{2}$/.test(me))me='US';
 
@@ -147,176 +198,601 @@ function fillSel(){
   $('#cty').value=me;
 }
 fillSel();
-$('#cty').onchange=e=>{me=e.target.value;store.set('se_c',me)};
+
+$('#cty').onchange=e=>{
+  me=e.target.value;
+  store.set('se_c',me);
+};
+
 if(!store.get('se_c')){
-  fetch('/api/country').then(r=>r.json()).then(j=>{
-    if(j&&/^[A-Z]{2}$/.test(j.country)&&j.country!=='XX'){me=j.country;fillSel()}
-  }).catch(()=>{});
+  fetch('/api/country')
+    .then(r=>{if(!r.ok)throw Error('Country lookup unavailable');return r.json()})
+    .then(j=>{
+      if(j&&/^[A-Z]{2}$/.test(j.country)&&j.country!=='XX'){
+        me=j.country;
+        fillSel();
+      }
+    })
+    .catch(()=>{});
 }
-if(hasCh)$('#chb').innerHTML=`<div class="banner">${fl(ch.f)} ${nm(ch.f)} scored ${ch.s}. Can you beat it?</div>`;
+
+if(hasCh){
+  $('#chb').innerHTML=`<div class="banner">${fl(ch.f)} ${nm(ch.f)} scored ${ch.s}. Can you beat it?</div>`;
+}
 
 let T=[],tot=0,idx=0,seq=[],rv={},done=false;
 const later=(f,ms)=>{T.push(setTimeout(f,ms))};
 const clr=()=>{T.forEach(clearTimeout);T=[]};
-function show(id){clr();document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));scrollTo(0,0)}
-const shuffle=a=>a.sort(()=>Math.random()-.5);
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
 
-/* home hero: a live odd-one-out */
+function show(id){
+  clr();
+  document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));
+  window.scrollTo(0,0);
+}
+
+const shuffle=a=>a.sort(()=>Math.random()-.5);
+
+function toast(t){
+  const e=$('#toast');
+  e.textContent=t;
+  e.classList.add('show');
+  setTimeout(()=>e.classList.remove('show'),1800);
+}
+
+/* Home hero: a live odd-one-out */
 function hero(){
-  const h=Math.floor(Math.random()*360),o=Math.floor(Math.random()*16),dir=Math.random()<.5?-1:1;
-  const g=$('#hg');g.style.gridTemplateColumns='repeat(4,1fr)';
-  g.innerHTML=Array.from({length:16},(_,i)=>`<button class="tile" data-i="${i}" aria-label="tile" style="background:hsl(${h},60%,${i===o?55+dir*14:55}%)"></button>`).join('');
-  g.onclick=e=>{const b=e.target.closest('.tile');if(!b)return;
-    if(+b.dataset.i===o)start();else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),300)}};
+  const h=Math.floor(Math.random()*360);
+  const o=Math.floor(Math.random()*16);
+  const dir=Math.random()<.5?-1:1;
+  const g=$('#hg');
+  g.style.gridTemplateColumns='repeat(4,1fr)';
+  g.innerHTML=Array.from({length:16},(_,i)=>
+    `<button class="tile" data-i="${i}" aria-label="tile" style="background:hsl(${h},60%,${i===o?55+dir*14:55}%)"></button>`
+  ).join('');
+
+  g.onclick=e=>{
+    const b=e.target.closest('.tile');
+    if(!b)return;
+    if(+b.dataset.i===o)start();
+    else{
+      b.classList.add('shake');
+      setTimeout(()=>b.classList.remove('shake'),300);
+    }
+  };
 }
 hero();
 
 async function start(){
-  tot=0;idx=0;rv=null;
+  tot=0;
+  idx=0;
+  rv=null;
   seq=shuffle(['odd','mem','react','odd','mem']);
   show('game');
-  $('#stage').innerHTML='<p class="hint">Finding a rival...</p>';$('#vsb').textContent='';$('#rn').textContent='';
+  $('#stage').innerHTML='<p class="hint">Finding a rival...</p>';
+  $('#vsb').textContent='';
+  $('#rn').textContent='';
+
   try{
-  if(first){rv={c:ch.f,s:ch.s,n:'Your challenger',real:true};first=false}
-  else{
-    try{
-      const j=await(await fetch('/api/rival?c='+me,{signal:AbortSignal.timeout(2000)})).json();
-      if(j.rival)rv={...j.rival,real:true};
-    }catch(e){}
+    if(first){
+      rv={c:ch.f,s:ch.s,n:'Your challenger',real:true};
+      first=false;
+    }else{
+      try{
+        const response=await fetch('/api/rival?c='+encodeURIComponent(me),{
+          signal:AbortSignal.timeout(2500)
+        });
+        if(!response.ok)throw Error('Rival unavailable');
+        const j=await response.json();
+        if(j.rival&&j.rival.c&&Number.isFinite(Number(j.rival.s))){
+          rv={...j.rival,real:true};
+        }
+      }catch(e){
+        console.warn('Rival lookup unavailable:',e);
+      }
+    }
+  }catch(e){
+    console.warn(e);
   }
-  }catch(e){console.warn(e)}
-  if(!rv){const o=CODES.filter(c=>c!==me);rv={c:o[Math.floor(Math.random()*o.length)],s:Math.round(230+Math.random()*190),n:genName(),real:false}}
+
+  if(!rv){
+    const o=CODES.filter(c=>c!==me);
+    rv={
+      c:o[Math.floor(Math.random()*o.length)],
+      s:Math.round(230+Math.random()*190),
+      n:genName(),
+      real:false
+    };
+  }
+
   if(!$('#game').classList.contains('on'))return;
+
   $('#vsb').textContent=`Rival: ${fl(rv.c)} ${rv.n} (${rv.real?'real player':'practice rival'})`;
   round();
 }
+
 function bar(ms,onEnd){
-  const b=$('#bar');b.style.transition='none';b.style.width='100%';void b.offsetWidth;
-  b.style.transition=`width ${ms}ms linear`;b.style.width='0%';later(onEnd,ms);
+  const b=$('#bar');
+  b.style.transition='none';
+  b.style.width='100%';
+  void b.offsetWidth;
+  b.style.transition=`width ${ms}ms linear`;
+  b.style.width='0%';
+  later(onEnd,ms);
 }
+
 function round(){
   clr();
   if(idx>=5)return finish();
+
   done=false;
-  const b=$('#bar');b.style.transition='none';b.style.width='100%';
-  $('#rn').textContent=`Round ${idx+1} of 5`;$('#pts').textContent=tot;$('#fb').textContent='';
-  const st=$('#stage');st.innerHTML='';
+  const b=$('#bar');
+  b.style.transition='none';
+  b.style.width='100%';
+
+  $('#rn').textContent=`Round ${idx+1} of 5`;
+  $('#pts').textContent=tot;
+  $('#fb').textContent='';
+  $('#fb').className='';
+
+  const st=$('#stage');
+  st.innerHTML='';
+
   ({odd:gOdd,mem:gMem,react:gReact})[seq[idx]](st,end);
 }
+
 function end(p,msg){
-  if(done)return;done=true;clr();
-  p=Math.max(0,Math.min(100,Math.round(p)));tot+=p;
+  if(done)return;
+  done=true;
+  clr();
+
+  p=Math.max(0,Math.min(100,Math.round(p)));
+  tot+=p;
+
   $('#pts').textContent=tot;
-  const f=$('#fb');f.textContent=`${msg} (+${p})`;f.className=p>=50?'ok':'no';
+
+  const f=$('#fb');
+  f.textContent=`${msg} (+${p})`;
+  f.className=p>=50?'ok':'no';
+
   if(navigator.vibrate)navigator.vibrate(p>=50?15:[30,40,30]);
-  later(()=>{idx++;round()},1100);
+
+  later(()=>{
+    idx++;
+    round();
+  },1100);
 }
 
 function gOdd(st,end){
-  const g=[3,4,4,5,5][idx],d=[16,11,9,7,5][idx],h=Math.floor(Math.random()*360),n=g*g,o=Math.floor(Math.random()*n),t0=Date.now(),dir=Math.random()<.5?-1:1;
+  const g=[3,4,4,5,5][idx];
+  const d=[16,11,9,7,5][idx];
+  const h=Math.floor(Math.random()*360);
+  const n=g*g;
+  const o=Math.floor(Math.random()*n);
+  const t0=Date.now();
+  const dir=Math.random()<.5?-1:1;
+
   st.innerHTML=`<p class="hint">Tap the tile that looks different</p><div class="grid" style="grid-template-columns:repeat(${g},1fr)">`+
-    Array.from({length:n},(_,i)=>`<button class="tile" data-i="${i}" aria-label="tile" style="background:hsl(${h},60%,${i===o?55+dir*d:55}%)"></button>`).join('')+'</div>';
+    Array.from({length:n},(_,i)=>
+      `<button class="tile" data-i="${i}" aria-label="tile" style="background:hsl(${h},60%,${i===o?55+dir*d:55}%)"></button>`
+    ).join('')+'</div>';
+
   st.querySelector('.grid').onclick=e=>{
-    const b=e.target.closest('.tile');if(!b||done)return;
+    const b=e.target.closest('.tile');
+    if(!b||done)return;
+
     const ok=+b.dataset.i===o;
     if(!ok)b.classList.add('x');
-    st.querySelector(`[data-i="${o}"]`).classList.add('hit');
+
+    const target=st.querySelector(`[data-i="${o}"]`);
+    if(target)target.classList.add('hit');
+
     end(ok?50+50*Math.max(0,1-(Date.now()-t0)/9000):0,ok?'Sharp':'Missed');
   };
+
   bar(9000,()=>end(0,"Time's up"));
 }
+
 function gMem(st,end){
-  const k=[3,3,4,4,5][idx],set=new Set();
+  const k=[3,3,4,4,5][idx];
+  const set=new Set();
+
   while(set.size<k)set.add(Math.floor(Math.random()*9));
+
   let hits=0,bad=0,live=false;
+
   st.innerHTML='<p class="hint" id="mh">Memorise the lit tiles</p><div class="grid g3">'+
-    Array.from({length:9},(_,i)=>`<button class="tile" data-i="${i}" aria-label="tile"></button>`).join('')+'</div>';
+    Array.from({length:9},(_,i)=>
+      `<button class="tile" data-i="${i}" aria-label="tile"></button>`
+    ).join('')+'</div>';
+
   const tl=[...st.querySelectorAll('.tile')];
   set.forEach(i=>tl[i].classList.add('lit'));
-  const fin=()=>end(100*Math.max(0,hits-bad)/k,hits===k&&!bad?'Perfect memory':'Round over');
-  later(()=>{tl.forEach(t=>t.classList.remove('lit'));live=true;$('#mh').textContent=`Now tap the ${k} tiles`;bar(8000,fin)},1500);
+
+  const fin=()=>{
+    end(100*Math.max(0,hits-bad)/k,hits===k&&!bad?'Perfect memory':'Round over');
+  };
+
+  later(()=>{
+    tl.forEach(t=>t.classList.remove('lit'));
+    live=true;
+    $('#mh').textContent=`Now tap the ${k} tiles`;
+    bar(8000,fin);
+  },1500);
+
   st.querySelector('.grid').onclick=e=>{
     const b=e.target.closest('.tile');
     if(!b||!live||done||b.dataset.d)return;
+
     b.dataset.d=1;
-    if(set.has(+b.dataset.i)){hits++;b.classList.add('lit')}else{bad++;b.classList.add('x')}
+
+    if(set.has(+b.dataset.i)){
+      hits++;
+      b.classList.add('lit');
+    }else{
+      bad++;
+      b.classList.add('x');
+    }
+
     if(hits===k||bad>=2)fin();
   };
 }
+
 function gReact(st,end){
   let go=0,ready=false;
+
   st.innerHTML='<p class="hint">Tap the moment it turns green</p><button class="orb wait" id="orb">Wait...</button>';
+
   const o=$('#orb');
-  later(()=>{ready=true;go=performance.now();o.className='orb go';o.textContent='TAP!'},1200+Math.random()*2300);
+
+  later(()=>{
+    if(done)return;
+    ready=true;
+    go=performance.now();
+    o.className='orb go';
+    o.textContent='TAP!';
+  },1200+Math.random()*2300);
+
   o.onclick=()=>{
     if(done)return;
-    if(!ready){end(0,'Too early');return}
+    if(!ready){
+      end(0,'Too early');
+      return;
+    }
     const ms=Math.round(performance.now()-go);
     end(100-(ms-180)/4,ms+' ms');
   };
+
   bar(7000,()=>end(0,'Too slow'));
 }
-
 function finish(){
   show('result');
-  const w=tot>rv.s,tie=tot===rv.s;
+
+  const w=tot>rv.s;
+  const tie=tot===rv.s;
+
   $('#big').textContent=tot;
   $('#verdict').textContent=w?`You won for ${nm(me)}`:tie?'A perfect tie':`${nm(rv.c)} wins this one`;
   $('#vs').textContent=`${fl(me)} ${myName} ${tot} vs ${rv.s} ${rv.n} ${fl(rv.c)}`;
-  $('#rtag').textContent=rv.real?(rv.t?`Real player from ${nm(rv.c)}, played ${ago(rv.t)}.`:`A real player from ${nm(rv.c)} set this score.`):'Practice rival. Real rivals appear as more people play.';
-  const best=Math.max(store.get('se_b')||0,tot);store.set('se_b',best);
-  const td=new Date().toISOString().slice(0,10),yd=new Date(Date.now()-864e5).toISOString().slice(0,10);
+
+  $('#rtag').textContent=rv.real
+    ?(rv.t?`Real player from ${nm(rv.c)}, played ${ago(rv.t)}.`:`A real player from ${nm(rv.c)} set this score.`)
+    :'Practice rival. Real rivals appear as more people play.';
+
+  const best=Math.max(store.get('se_b')||0,tot);
+  store.set('se_b',best);
+
+  const td=new Date().toISOString().slice(0,10);
+  const yd=new Date(Date.now()-864e5).toISOString().slice(0,10);
   let s=store.get('se_s')||{d:'',n:0};
-  if(s.d!==td){s={d:td,n:s.d===yd?s.n+1:1};store.set('se_s',s)}
+
+  if(s.d!==td){
+    s={d:td,n:s.d===yd?s.n+1:1};
+    store.set('se_s',s);
+  }
+
   $('#meta').textContent=`Your best: ${best}. Daily streak: ${s.n}`;
-  fetch('/api/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({country:me,score:tot,name:myName})}).then(()=>setTimeout(pulse,800)).catch(()=>{});
+
+  fetch('/api/score',{
+    method:'POST',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify({country:me,score:tot,name:myName})
+  })
+  .then(()=>{
+    setTimeout(pulse,800);
+  })
+  .catch(e=>console.warn('Score could not be submitted:',e));
+
   if(w)boom();
 }
+
 function boom(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-  const p=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,c:`hsl(${Math.random()*360},75%,58%)`,r:3+Math.random()*4}));
+
+  const c=$('#cf');
+  const x=c.getContext('2d');
+  c.width=innerWidth;
+  c.height=innerHeight;
+
+  const p=Array.from({length:90},()=>({
+    x:innerWidth/2,
+    y:innerHeight*.4,
+    vx:(Math.random()-.5)*12,
+    vy:-Math.random()*12-4,
+    c:`hsl(${Math.random()*360},75%,58%)`,
+    r:3+Math.random()*4
+  }));
+
   let f=0;
-  (function a(){x.clearRect(0,0,c.width,c.height);
-    p.forEach(o=>{o.x+=o.vx;o.y+=o.vy;o.vy+=.35;x.fillStyle=o.c;x.fillRect(o.x,o.y,o.r,o.r*1.6)});
-    if(++f<110)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})();
+
+  (function a(){
+    x.clearRect(0,0,c.width,c.height);
+    p.forEach(o=>{
+      o.x+=o.vx;
+      o.y+=o.vy;
+      o.vy+=.35;
+      x.fillStyle=o.c;
+      x.fillRect(o.x,o.y,o.r,o.r*1.6);
+    });
+    if(++f<110)requestAnimationFrame(a);
+    else x.clearRect(0,0,c.width,c.height);
+  })();
 }
 
-const SAMPLE=[['JP',331],['CH',326],['DE',322],['SG',319],['NL',316],['KR',312],['CA',308],['GB',305],['AU',303],['FR',299],['IN',296],['US',292],['BR',284],['MX',279]];
+const SAMPLE=[
+  ['JP',331],['CH',326],['DE',322],['SG',319],['NL',316],
+  ['KR',312],['CA',308],['GB',305],['AU',303],['FR',299],
+  ['IN',296],['US',292],['BR',284],['MX',279]
+];
+
 async function board(){
   show('board');
-  const L=$('#rows');L.innerHTML='<p class="hint">Loading...</p>';
+
+  const L=$('#rows');
+  L.innerHTML='<p class="hint">Loading...</p>';
+
   let rows=[],live=false;
+
   try{
-    const j=await(await fetch('/api/board')).json();
-    if(j.rows&&j.rows.length){rows=j.rows.map(r=>({c:r.c,a:r.avg}));live=true}
-  }catch(e){}
+    const response=await fetch('/api/board',{cache:'no-store'});
+    if(!response.ok)throw Error('Ranking unavailable');
+
+    const j=await response.json();
+
+    if(j.rows&&j.rows.length){
+      rows=j.rows.map(r=>({c:r.c,a:Number(r.avg)||0}));
+      live=true;
+    }
+  }catch(e){
+    console.warn('Ranking unavailable:',e);
+  }
+
   if(!live)rows=SAMPLE.map(([c,a])=>({c,a}));
-  const mx=Math.max(...rows.map(r=>r.a));
-  L.innerHTML=rows.map((r,i)=>`<div class="row${r.c===me?' me':''}"><i style="width:${Math.round(r.a/mx*100)}%"></i><span class="rk">${i+1}</span><span>${fl(r.c)}</span><span class="nmx">${nm(r.c)}</span><span class="sc">${Math.round(r.a)}</span></div>`).join('');
-  $('#note').textContent=live?'Average score per country, adjusted for sample size.':'Sample data. Real rankings appear as people play.';
+
+  const mx=Math.max(1,...rows.map(r=>r.a));
+
+  L.innerHTML=rows.map((r,i)=>
+    `<div class="row${r.c===me?' me':''}">
+      <i style="width:${Math.round(r.a/mx*100)}%"></i>
+      <span class="rk">${i+1}</span>
+      <span>${fl(r.c)}</span>
+      <span class="nmx">${nm(r.c)}</span>
+      <span class="sc">${Math.round(r.a)}</span>
+    </div>`
+  ).join('');
+
+  $('#note').textContent=live
+    ?'Average score per country, adjusted for sample size.'
+    :'Sample data. Real rankings appear as people play.';
 }
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
 function genName(){
-  const a=['Swift','Lucky','Sneaky','Brave','Cosmic','Turbo','Sunny','Mighty'],b=['Falcon','Panda','Tiger','Otter','Comet','Wolf','Koala','Eagle'];
-  return a[Math.floor(Math.random()*8)]+' '+b[Math.floor(Math.random()*8)];
+  const a=['Swift','Lucky','Sneaky','Brave','Cosmic','Turbo','Sunny','Mighty'];
+  const b=['Falcon','Panda','Tiger','Otter','Comet','Wolf','Koala','Eagle'];
+  return a[Math.floor(Math.random()*a.length)]+' '+b[Math.floor(Math.random()*b.length)];
 }
-let myName=store.get('se_n')||genName(),first=hasCh,lastR=0;
+
+let myName=store.get('se_n')||genName();
+let first=hasCh;
+let lastR=0;
+
 store.set('se_n',myName);
-try{$('#pn').textContent=myName;
-$('#shuf').onclick=()=>{myName=genName();store.set('se_n',myName);$('#pn').textContent=myName}}catch(e){console.warn(e)}
-const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':'a while ago'};
+
+$('#pn').textContent=myName;
+
+$('#shuf').onclick=()=>{
+  myName=genName();
+  store.set('se_n',myName);
+  $('#pn').textContent=myName;
+};
+
+const ago=t=>{
+  let time=typeof t==='number'?t:Date.parse(t);
+  if(!Number.isFinite(time))return 'recently';
+  if(time<1000000000000)time*=1000;
+  const m=Math.max(0,Math.round((Date.now()-time)/60000));
+  return m<1?'just now':m<60?m+' min ago':'a while ago';
+};
+
+/* Live feed and live activity count */
 document.querySelectorAll('.live').forEach(e=>e.hidden=false);
-document.querySelectorAll('.feed').forEach(e=>e.innerHTML='<p class="hint">Connecting to the live feed...</p>');
-const dbg=t=>{if(q.has('debug'))document.querySelectorAll('.lv').forEach(e=>e.textContent='debug: '+t)};
+
+document.querySelectorAll('.feed').forEach(e=>{
+  e.innerHTML='<p class="hint">Connecting to the live feed...</p>';
+});
+
+const dbg=t=>{
+  if(q.has('debug')){
+    document.querySelectorAll('.lv').forEach(e=>{
+      e.textContent='debug: '+t;
+    });
+  }
+};
+
+function feedText(item){
+  if(typeof item==='string')return esc(item);
+
+  const name=esc(item.name||item.player||'A player');
+  const country=String(item.country||item.c||'').toUpperCase();
+  const score=item.score!==undefined?Number(item.score):null;
+  const reaction=item.reaction||item.emoji||'';
+  const countryText=/^[A-Z]{2}$/.test(country)?`${fl(country)} ${nm(country)}`:'';
+
+  if(reaction)return `${name} ${esc(reaction)} ${countryText}`;
+  if(score!==null&&Number.isFinite(score))return `${name} scored ${score} points ${countryText}`;
+  if(item.text)return esc(item.text);
+
+  return `${name} played a game ${countryText}`;
+}
+
 function pulse(){
-  fetch('/api/live').then(r=>r.json()).then(j=>{
-    if(!j||j.live===false){
-      document.querySelectorAll('.feed').forEach(e=>e.innerHTML='<p class="hint">The live feed is warming up. Play a game to start it.</p>');
-      dbg('server is running but KV is not connected');
-      return;
+  if(Date.now()-lastR<4000)return Promise.resolve();
+  lastR=Date.now();
+
+  return fetch('/api/live',{cache:'no-store'})
+    .then(r=>{
+      if(!r.ok)throw Error('Live feed unavailable');
+      return r.json();
+    })
+    .then(j=>{
+      if(!j||j.live===false){
+        document.querySelectorAll('.feed').forEach(e=>{
+          e.innerHTML='<p class="hint">The live feed is warming up. Play a game to start it.</p>';
+        });
+        dbg('server is running but live data is unavailable');
+        return;
+      }
+
+      const active=Number(j.active);
+      const today=Number(j.today);
+
+      document.querySelectorAll('.lv').forEach(e=>{
+        if(q.has('debug'))return;
+        const a=Number.isFinite(active)?active:0;
+        const t=Number.isFinite(today)?today:0;
+        e.innerHTML=`<span class="dot"></span>${a} active, ${t} plays today`;
+      });
+
+      let feed=[];
+
+      if(Array.isArray(j.feed))feed=j.feed;
+      else if(j.feed&&Array.isArray(j.feed.latest))feed=j.feed.latest;
+      else if(j.feed&&Array.isArray(j.feed.items))feed=j.feed.items;
+      else if(Array.isArray(j.latest))feed=j.latest;
+
+      const html=feed.slice(0,8).map(item=>{
+        const time=item&&typeof item==='object'?(item.t||item.time||item.createdAt):null;
+        return `<div class="fe"><span>${feedText(item)}</span><small>${time?esc(ago(time)):''}</small></div>`;
+      }).join('');
+
+      document.querySelectorAll('.feed').forEach(e=>{
+        e.innerHTML=html||'<p class="hint">No activity yet. Be the first to play!</p>';
+      });
+
+      dbg('connected');
+    })
+    .catch(e=>{
+      console.warn('Live feed error:',e);
+      document.querySelectorAll('.feed').forEach(el=>{
+        el.innerHTML='<p class="hint">Live activity will appear when the server is available.</p>';
+      });
+      document.querySelectorAll('.lv').forEach(el=>{
+        if(q.has('debug'))el.textContent='Live data unavailable';
+      });
+    });
+}
+
+/* Navigation and game controls */
+$('#play').onclick=()=>start();
+
+$('#play2').onclick=()=>{
+  show('home');
+  start();
+};
+
+$('#again').onclick=()=>start();
+$('#rank').onclick=()=>board();
+$('#rank2').onclick=()=>board();
+
+$('#logo').onclick=()=>{
+  show('home');
+  hero();
+};
+
+$('#share').onclick=async()=>{
+  const url=new URL(location.href);
+  url.search='';
+  url.searchParams.set('c',String(tot));
+  url.searchParams.set('f',me);
+
+  const data={
+    title:'Sharpest Eye challenge',
+    text:`I scored ${tot} for ${nm(me)} on Sharpest Eye. Can you beat me?`,
+    url:url.toString()
+  };
+
+  try{
+    if(navigator.share){
+      await navigator.share(data);
+    }else if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(data.text+' '+data.url);
+      toast('Challenge link copied!');
+    }else{
+      prompt('Copy your challenge link:',data.url);
     }
-    document.querySelectorAll('.lv').forEach(e=>e.innerHTML=`<span class="dot"></span>${+j.active} active, ${+j.today} plays today`);
-    const h=j.feed.le
+  }catch(e){
+    if(e.name!=='AbortError'){
+      try{
+        prompt('Copy your challenge link:',data.url);
+      }catch(err){}
+    }
+  }
+};
+
+/* Reactions */
+$('#rx').onclick=e=>{
+  const b=e.target.closest('button[data-e]');
+  if(!b)return;
+
+  const reaction=b.dataset.e;
+
+  fetch('/api/reaction',{
+    method:'POST',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify({
+      country:me,
+      name:myName,
+      reaction:reaction
+    })
+  }).then(r=>{
+    if(!r.ok)throw Error('Reaction endpoint unavailable');
+    toast('Reaction sent '+reaction);
+    pulse();
+  }).catch(()=>{
+    toast('Reaction: '+reaction);
+  });
+};
+
+/* Start the live feed and refresh it periodically */
+pulse();
+
+setInterval(()=>{
+  if(!document.hidden)pulse();
+},15000);
+
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){
+    lastR=0;
+    pulse();
+  }
+});
+
+window.addEventListener('pageshow',()=>{
+  if(!document.querySelector('.screen.on'))show('home');
+});
+
+</script>
+</body>
+</html>
+
