@@ -73,6 +73,12 @@ select{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line)
 </style>
 </head>
 <body>
+<script>
+console.log('Sharpest Eye build v3');
+function showErr(m){var b=document.getElementById('err');if(!b){b=document.createElement('div');b.id='err';b.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#b42318;color:#fff;padding:10px 14px;font:13px system-ui;z-index:99';(document.body||document.documentElement).appendChild(b)}b.textContent='Error: '+m+' (build v3). Reload the page.'}
+addEventListener('error',function(e){if(e.message)showErr(e.message+' line '+e.lineno)});
+addEventListener('unhandledrejection',function(e){showErr(String(e.reason))});
+</script>
 <canvas id="cf"></canvas>
 <div class="wrap">
 <header><button class="logo" id="logo" aria-label="Sharpest Eye, home"><svg class="lg" viewBox="0 0 33 33" width="32" height="32" aria-hidden="true"><g fill="currentColor"><rect width="9" height="9" rx="2.5"/><rect x="12" width="9" height="9" rx="2.5"/><rect x="24" width="9" height="9" rx="2.5"/><rect y="12" width="9" height="9" rx="2.5"/><rect x="24" y="12" width="9" height="9" rx="2.5"/><rect y="24" width="9" height="9" rx="2.5"/><rect x="12" y="24" width="9" height="9" rx="2.5"/><rect x="24" y="24" width="9" height="9" rx="2.5"/></g><rect class="o" x="12" y="12" width="9" height="9" rx="2.5"/></svg><span>Sharpest Eye</span></button><button class="link" id="rank">World ranking</button></header>
@@ -117,6 +123,7 @@ select{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line)
   <button class="btn" id="play2">Play for your country</button>
 </section>
 </div>
+<p class="tag">Build v3</p>
 <div id="toast" role="status"></div>
 
 <script>
@@ -170,6 +177,7 @@ async function start(){
   seq=shuffle(['odd','mem','react','odd','mem']);
   show('game');
   $('#stage').innerHTML='<p class="hint">Finding a rival...</p>';$('#vsb').textContent='';$('#rn').textContent='';
+  try{
   if(first){rv={c:ch.f,s:ch.s,n:'Your challenger',real:true};first=false}
   else{
     try{
@@ -177,6 +185,7 @@ async function start(){
       if(j.rival)rv={...j.rival,real:true};
     }catch(e){}
   }
+  }catch(e){console.warn(e)}
   if(!rv){const o=CODES.filter(c=>c!==me);rv={c:o[Math.floor(Math.random()*o.length)],s:Math.round(230+Math.random()*190),n:genName(),real:false}}
   if(!$('#game').classList.contains('on'))return;
   $('#vsb').textContent=`Rival: ${fl(rv.c)} ${rv.n} (${rv.real?'real player':'practice rival'})`;
@@ -296,8 +305,8 @@ function genName(){
 }
 let myName=store.get('se_n')||genName(),first=hasCh,lastR=0;
 store.set('se_n',myName);
-$('#pn').textContent=myName;
-$('#shuf').onclick=()=>{myName=genName();store.set('se_n',myName);$('#pn').textContent=myName};
+try{$('#pn').textContent=myName;
+$('#shuf').onclick=()=>{myName=genName();store.set('se_n',myName);$('#pn').textContent=myName}}catch(e){console.warn(e)}
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':'a while ago'};
 document.querySelectorAll('.live').forEach(e=>e.hidden=false);
 document.querySelectorAll('.feed').forEach(e=>e.innerHTML='<p class="hint">Connecting to the live feed...</p>');
@@ -310,14 +319,4 @@ function pulse(){
       return;
     }
     document.querySelectorAll('.lv').forEach(e=>e.innerHTML=`<span class="dot"></span>${+j.active} active, ${+j.today} plays today`);
-    const h=j.feed.length?j.feed.map(x=>`<div class="fe"><span>${fl(x.c)} <b>${esc(x.n)}</b> ${x.k==='r'?'sent '+esc(x.e):'scored <b>'+(+x.s)+'</b>'}</span><small>${ago(x.t)}</small></div>`).join(''):'<p class="hint">No plays yet. Be the first on the board.</p>';
-    document.querySelectorAll('.feed').forEach(e=>e.innerHTML=h);
-  }).catch(()=>{
-    document.querySelectorAll('.feed').forEach(e=>e.innerHTML='<p class="hint">The live feed is reconnecting...</p>');
-    dbg('/api/live is not reachable, so the functions folder was not deployed');
-  });
-}
-$('#rx').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(Date.now()-lastR<3000){toast('Easy there');return}
-  lastR=Date.no
+    const h=j.feed.le
