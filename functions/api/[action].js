@@ -23,6 +23,7 @@ export async function onRequest(context) {
   const a = params.action;
 
   if (a === 'country') return J({ country: (request.cf && request.cf.country) || null });
+  if (a === 'health') return J({ functions: true, kv: !!env.KV });
 
   // Everything below needs the KV binding named "KV".
   if (!env.KV) {
