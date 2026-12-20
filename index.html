@@ -9,6 +9,7 @@
 <meta property="og:description" content="Five quick rounds. Every point counts for your country.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2f4bff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 41 41'%3E%3Crect width='41' height='41' rx='9' fill='white'/%3E%3Cg transform='translate(4 4)' fill='%23101828'%3E%3Crect width='9' height='9' rx='2.5'/%3E%3Crect x='12' width='9' height='9' rx='2.5'/%3E%3Crect x='24' width='9' height='9' rx='2.5'/%3E%3Crect y='12' width='9' height='9' rx='2.5'/%3E%3Crect x='24' y='12' width='9' height='9' rx='2.5'/%3E%3Crect y='24' width='9' height='9' rx='2.5'/%3E%3Crect x='12' y='24' width='9' height='9' rx='2.5'/%3E%3Crect x='24' y='24' width='9' height='9' rx='2.5'/%3E%3Crect x='12' y='12' width='9' height='9' rx='2.5' fill='%232f4bff'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--bg:#eef1f6;--ink:#101828;--mut:#5d687c;--card:#fff;--ac:#2f4bff;--on:#fff;--soft:#dde3ff;--gold:#f5b301;--bad:#d92d20;--line:#d8deea}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1020;--ink:#eef1ff;--mut:#9aa6c4;--card:#141b33;--ac:#8ea0ff;--on:#0b1020;--soft:#232c52;--gold:#ffc933;--bad:#ff7b72;--line:#263056}}
@@ -17,7 +18,8 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .wrap{max-width:480px;margin:0 auto;padding:18px 20px 40px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.logo{font:700 1.05rem Georgia,serif;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px 0}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.3rem Georgia,"Iowan Old Style",serif;letter-spacing:-.02em;background:none;border:0;color:var(--ink);cursor:pointer;padding:4px 0}
+.lg{flex:none}.lg .o{fill:var(--ac)}
 .link{background:none;border:0;color:var(--ac);font:600 .95rem system-ui;cursor:pointer;padding:6px 0}
 h1{font:700 clamp(2.5rem,11vw,3.6rem)/1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.03em;margin:.2em 0 .3em}
 h2{font:700 1.6rem/1.15 Georgia,serif;margin:.2em 0}
@@ -73,7 +75,7 @@ select{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line)
 <body>
 <canvas id="cf"></canvas>
 <div class="wrap">
-<header><button class="logo" id="logo">Sharpest Eye</button><button class="link" id="rank">World ranking</button></header>
+<header><button class="logo" id="logo" aria-label="Sharpest Eye, home"><svg class="lg" viewBox="0 0 33 33" width="32" height="32" aria-hidden="true"><g fill="currentColor"><rect width="9" height="9" rx="2.5"/><rect x="12" width="9" height="9" rx="2.5"/><rect x="24" width="9" height="9" rx="2.5"/><rect y="12" width="9" height="9" rx="2.5"/><rect x="24" y="12" width="9" height="9" rx="2.5"/><rect y="24" width="9" height="9" rx="2.5"/><rect x="12" y="24" width="9" height="9" rx="2.5"/><rect x="24" y="24" width="9" height="9" rx="2.5"/></g><rect class="o" x="12" y="12" width="9" height="9" rx="2.5"/></svg><span>Sharpest Eye</span></button><button class="link" id="rank">World ranking</button></header>
 
 <section class="screen on" id="home">
   <div id="chb"></div>
@@ -297,34 +299,25 @@ store.set('se_n',myName);
 $('#pn').textContent=myName;
 $('#shuf').onclick=()=>{myName=genName();store.set('se_n',myName);$('#pn').textContent=myName};
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':'a while ago'};
+document.querySelectorAll('.live').forEach(e=>e.hidden=false);
+document.querySelectorAll('.feed').forEach(e=>e.innerHTML='<p class="hint">Connecting to the live feed...</p>');
+const dbg=t=>{if(q.has('debug'))document.querySelectorAll('.lv').forEach(e=>e.textContent='debug: '+t)};
 function pulse(){
   fetch('/api/live').then(r=>r.json()).then(j=>{
-    if(!j||j.live===false)return;
+    if(!j||j.live===false){
+      document.querySelectorAll('.feed').forEach(e=>e.innerHTML='<p class="hint">The live feed is warming up. Play a game to start it.</p>');
+      dbg('server is running but KV is not connected');
+      return;
+    }
     document.querySelectorAll('.lv').forEach(e=>e.innerHTML=`<span class="dot"></span>${+j.active} active, ${+j.today} plays today`);
     const h=j.feed.length?j.feed.map(x=>`<div class="fe"><span>${fl(x.c)} <b>${esc(x.n)}</b> ${x.k==='r'?'sent '+esc(x.e):'scored <b>'+(+x.s)+'</b>'}</span><small>${ago(x.t)}</small></div>`).join(''):'<p class="hint">No plays yet. Be the first on the board.</p>';
     document.querySelectorAll('.feed').forEach(e=>e.innerHTML=h);
-    document.querySelectorAll('.live').forEach(e=>e.hidden=false);
-  }).catch(()=>{});
+  }).catch(()=>{
+    document.querySelectorAll('.feed').forEach(e=>e.innerHTML='<p class="hint">The live feed is reconnecting...</p>');
+    dbg('/api/live is not reachable, so the functions folder was not deployed');
+  });
 }
 $('#rx').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(Date.now()-lastR<3000){toast('Easy there');return}
-  lastR=Date.now();
-  fetch('/api/react',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({country:me,name:myName,emoji:b.dataset.e})})
-    .then(()=>{toast('Sent to the live feed');setTimeout(pulse,800)}).catch(()=>{});
-};
-setInterval(()=>{if(!document.hidden)pulse()},10000);pulse();
-
-$('#play').onclick=start;$('#play2').onclick=start;$('#again').onclick=start;
-$('#rank').onclick=board;$('#rank2').onclick=board;
-$('#logo').onclick=()=>{show('home');hero()};
-$('#share').onclick=async()=>{
-  const u=`${location.origin}/?c=${tot}&f=${me}`,t=`I scored ${tot}/500 for ${fl(me)} ${nm(me)} on Sharpest Eye. Can you beat me?`;
-  try{
-    if(navigator.share){await navigator.share({title:'Sharpest Eye',text:t,url:u});return}
-    await navigator.clipboard.writeText(t+' '+u);toast('Link copied');
-  }catch(e){}
-};
-</script>
-</body>
-</html>
+  lastR=Date.no
